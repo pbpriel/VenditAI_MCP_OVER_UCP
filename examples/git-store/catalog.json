@@ -1,0 +1,68 @@
+{
+  "_note": "Fictional example store. Prices and costs are made up. 'cost' is the merchant's own cost: it sets the margin floor and is never shown to agents.",
+  "currency": "USD",
+  "products": [
+    {
+      "id": "cover-36",
+      "title": "Heavy-Duty Grill Cover",
+      "handle": "heavy-duty-grill-cover",
+      "url": "https://emberline.example/products/heavy-duty-grill-cover",
+      "description": "Waterproof, UV-resistant polyester cover with vents and buckle straps. Fits built-in and freestanding grills.",
+      "categories": ["Grill covers"],
+      "tags": ["cover", "weatherproof", "emberline"],
+      "images": [{"url": "https://emberline.example/img/cover-36.jpg", "alt": "Grey grill cover on a built-in grill"}],
+      "variants": [
+        {"id": "cover-36-s", "sku": "EMB-CV-36", "title": "36 inch", "price": "59.99", "cost": "28.00", "stock": 14, "options": {"Size": "36 inch"}},
+        {"id": "cover-42-s", "sku": "EMB-CV-42", "title": "42 inch", "price": "69.99", "cost": "32.00", "stock": 0, "options": {"Size": "42 inch"}}
+      ]
+    },
+    {
+      "id": "tool-set",
+      "title": "Stainless Steel Grill Tool Set, 5 pieces",
+      "handle": "grill-tool-set",
+      "url": "https://emberline.example/products/grill-tool-set",
+      "description": "Spatula, tongs, fork, basting brush and cleaning brush with a hanging rack. Dishwasher safe.",
+      "categories": ["Grill tools"],
+      "tags": ["tools", "gift", "emberline"],
+      "variants": [
+        {"id": "tool-set-std", "sku": "EMB-TS-5", "title": "Standard", "price": "79.00", "cost": "31.00", "stock": 25}
+      ]
+    },
+    {
+      "id": "pizza-stone",
+      "title": "Cordierite Pizza Stone, 15 inch",
+      "handle": "pizza-stone",
+      "url": "https://emberline.example/products/pizza-stone",
+      "description": "Thermal-shock resistant stone for grills and ovens, with a steel peel.",
+      "categories": ["Grill accessories"],
+      "tags": ["pizza", "gift"],
+      "variants": [
+        {"id": "pizza-stone-15", "sku": "EMB-PS-15", "title": "15 inch", "price": "49.95", "cost": "21.00", "stock": 8}
+      ]
+    },
+    {
+      "id": "thermo",
+      "title": "Wireless Meat Thermometer, 2 probes",
+      "handle": "wireless-meat-thermometer",
+      "url": "https://emberline.example/products/wireless-meat-thermometer",
+      "description": "Bluetooth thermometer with two probes and a 100 m range. Alerts on your phone when meat reaches temperature.",
+      "categories": ["Thermometers"],
+      "tags": ["thermometer", "gift", "smart"],
+      "variants": [
+        {"id": "thermo-2p", "sku": "EMB-TH-2", "title": "2 probes", "price": "89.00", "compare_at": "99.00", "stock": 30}
+      ]
+    },
+    {
+      "id": "brush",
+      "title": "Bristle-Free Grill Brush",
+      "handle": "bristle-free-grill-brush",
+      "url": "https://emberline.example/products/bristle-free-grill-brush",
+      "description": "Coiled stainless steel brush with no loose bristles. 18 inch handle.",
+      "categories": ["Grill tools"],
+      "tags": ["tools", "cleaning"],
+      "variants": [
+        {"id": "brush-18", "sku": "EMB-BR-18", "title": "18 inch", "price": "24.99", "cost": "9.50", "stock": 40}
+      ]
+    }
+  ]
+}

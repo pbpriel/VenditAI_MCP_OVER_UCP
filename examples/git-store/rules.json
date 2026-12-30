@@ -1,0 +1,42 @@
+{
+  "_note": "The merchant agent's rules. Each promotion's code must already exist on the store's platform, so its checkout honours it. Amounts are in minor units (cents).",
+  "max_discount_pct": 20,
+  "min_margin_pct": 15,
+  "promotions": [
+    {
+      "id": "brand-cover-winter",
+      "title": "10% off Emberline grill covers, funded by the brand",
+      "funded_by": "brand:Emberline",
+      "code": "EMBERCOVER10",
+      "type": "percent",
+      "value": 10,
+      "starts": "2026-12-01",
+      "ends": "2027-02-28",
+      "applies_to": {"tags": ["emberline"]}
+    },
+    {
+      "id": "gift-tools",
+      "title": "$10 off gift orders of grill tools",
+      "funded_by": "merchant",
+      "code": "GIFT10",
+      "type": "amount",
+      "value": 1000,
+      "starts": "2026-11-15",
+      "ends": "2027-01-10",
+      "applies_to": {"tags": ["tools"]},
+      "when": {"keywords_any": ["gift", "present", "christmas", "birthday"]}
+    },
+    {
+      "id": "thermo-deep",
+      "title": "30% off thermometers",
+      "funded_by": "merchant",
+      "code": "THERMO30",
+      "type": "percent",
+      "value": 30,
+      "starts": "2026-12-01",
+      "ends": "2027-01-31",
+      "applies_to": {"product_ids": ["thermo"]},
+      "_why": "Blocked by the margin floor: no cost is known, so discounts are capped at max_discount_pct. Kept to show the guard working."
+    }
+  ]
+}

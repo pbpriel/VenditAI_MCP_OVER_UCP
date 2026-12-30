@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "venditai-merchant-agent"
+version = "0.1.0"
+description = "UCP-over-MCP server and rule-bound offer agent for Shopify, WooCommerce and git-based stores"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = ["mcp==2.3.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+merchant-agent = "merchant_agent.server:main"
+
+[tool.setuptools.packages.find]
+include = ["merchant_agent*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

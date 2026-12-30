@@ -1,0 +1,18 @@
+{
+  "store": {
+    "name": "Emberline Outdoor Kitchen (example store)",
+    "currency": "USD",
+    "links": {
+      "privacy_policy": "https://emberline.example/policies/privacy",
+      "terms_of_service": "https://emberline.example/policies/terms",
+      "refund_policy": "https://emberline.example/policies/returns"
+    }
+  },
+  "public_url": "https://emberline.example",
+  "adapter": {
+    "type": "git",
+    "catalog": "catalog.json",
+    "cart_url": "https://emberline.example/cart?items={items}&discount={code}"
+  },
+  "rules": "rules.json"
+}
