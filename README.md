@@ -12,6 +12,20 @@ It sits next to an existing store. The same code works with:
 
 The buyer always pays on the store's own checkout. This server never takes payment and never stores buyer details.
 
+## Which agents can reach it
+
+AI agents look for a store's UCP connection at `https://<store domain>/.well-known/ucp`. Who controls that address decides whether agents find this server.
+
+| Store | Will shoppers' agents (ChatGPT, Gemini, Claude...) find this server on their own? |
+| --- | --- |
+| **Shopify** | **No.** Shopify serves `/.well-known/ucp` for every store and points it to Shopify's own UCP endpoint. Merchants can't change it, so agents talk to Shopify, not to this server. |
+| **WooCommerce or a custom site** | **Yes, once set up.** You control the domain, so you can serve this server's profile at `/.well-known/ucp`. |
+| **Git store** | **Yes, once set up**, for the same reason. |
+
+On every platform, an agent that is connected to this server directly works fully: offers, discount codes, checkout links and the event log. Examples are Claude Desktop with this server added, a custom connector, or your own agent. That's how to test it on a Shopify store.
+
+In short: on Shopify, this repo is a test bench and a way to serve agents you connect yourself. It does not bring code-based discounts to every shopping agent that visits a Shopify store.
+
 ## What a shopping agent can do with it
 
 | Tool | UCP capability | What it does |
@@ -104,7 +118,29 @@ export MERCHANT_AGENT_SECRET=any-long-random-string
 python -m merchant_agent --config merchant.json --http --host 0.0.0.0 --port 8000
 ```
 
-Put it behind HTTPS on your store's domain, so that `https://your-store/.well-known/ucp` and `https://your-store/mcp` reach it.
+Where you control the store's domain (WooCommerce, custom or git stores), put it behind HTTPS on that domain, so that `https://your-store/.well-known/ucp` and `https://your-store/mcp` reach it. On Shopify this isn't possible (see [Which agents can reach it](#which-agents-can-reach-it)). Host it at any HTTPS address, for example `https://agents.your-store.com/mcp`, and connect agents to it directly.
+
+## See what agents asked and what the store answered
+
+The server writes one line per event to `logs/events.jsonl`, next to your `merchant.json`:
+
+| Event | Recorded |
+| --- | --- |
+| `search` | the query and which products were shown |
+| `lookup`, `product_view` | which products were looked at |
+| `offer` | the shopping task, the product, the offer (code, discount, who funds it) or why there was none |
+| `checkout_created`, `checkout_updated` | items, the code asked for and applied, totals, status |
+| `checkout_completed`, `checkout_canceled` | the checkout and its status |
+
+Each line also records which agent platform called (its UCP profile address), never who the shopper is. Buyer details are not accepted or logged. `task` is written in the agent's own words.
+
+For a plain-language summary (searches, top queries, offers made and refused, checkouts sent to the store and their value):
+
+```bash
+python -m merchant_agent --config merchant.json --report
+```
+
+To follow the log live, run `tail -f logs/events.jsonl`. Set `"log": false` in `merchant.json` to turn logging off, or `"log_file": "somewhere/else.jsonl"` to move it. Completed orders aren't in this log; they're in your store's admin.
 
 ## Set it up for your store
 
@@ -114,6 +150,7 @@ Put it behind HTTPS on your store's domain, so that `https://your-store/.well-kn
 
 ## Limits to know
 
+- **Discovery on Shopify:** shoppers' agents won't find this server by themselves on a Shopify store (see [Which agents can reach it](#which-agents-can-reach-it)).
 - **Payment:** none here, by design. Checkouts hand the buyer to the store's checkout through `continue_url`.
 - **Sessions are kept in memory.** Restarting the server forgets open checkouts (they expire after 6 hours anyway). Run one process, or add shared storage before scaling out.
 - **WooCommerce:** core WooCommerce can put only one product into the cart from a link, so checkouts with several different products come back `incomplete`. Applying a coupon from a link needs a coupon-link plugin; otherwise the buyer types the code, which is shown in the checkout.
